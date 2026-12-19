@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 13312, guid: 0000000000000000e000000000000000, type: 0}
   m_Name: basic_ground_tiles_0
   m_EditorClassIdentifier: 
-  m_Sprite: {fileID: 690424696, guid: 2a692a7794abc8247a1c1e1c545e9a3f, type: 3}
+  m_Sprite: {fileID: -3368103425984563494, guid: 75ae9b7ade8cb004abb2e6bf18feea7d, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Transform:
     e00: 1

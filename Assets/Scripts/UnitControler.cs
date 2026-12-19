@@ -133,12 +133,12 @@ public class UnitControler : MonoBehaviour
     {
         pos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
         pos = ComFunc.WorldToGridSpace(pos.x, pos.y);
-        Tile select = (Tile)floorTiles.GetTile(new Vector3Int(Mathf.RoundToInt(pos.y * 7 - .5f), Mathf.RoundToInt(pos.x * 7 - .5f)));
-        if (select != null && floorTiles.GetColor(new Vector3Int(Mathf.RoundToInt(pos.y * 7 - .5f), Mathf.RoundToInt(pos.x * 7 - .5f))) != fog)
+        Tile select = (Tile)floorTiles.GetTile(new Vector3Int(Mathf.RoundToInt(pos.y * 7 - .75f), Mathf.RoundToInt(pos.x * 7 - .75f)));
+        if (select != null && floorTiles.GetColor(new Vector3Int(Mathf.RoundToInt(pos.y * 7 - .75f), Mathf.RoundToInt(pos.x * 7 - .75f))) != fog)
         {
-            pos = new Vector2(Mathf.RoundToInt(pos.y * 7 - .5f), Mathf.RoundToInt(pos.x * 7 - .5f));
+            pos = new Vector2(Mathf.RoundToInt(pos.y * 7 - .75f), Mathf.RoundToInt(pos.x * 7 - .75f));
             pos = pos / 7;
-            pos = new Vector3((pos.y * -3.5f) + (pos.x * 3.5f), (pos.x * 1.75f + (pos.y * 1.75f)) + .25f, 0);
+            pos = new Vector3((pos.y * -5.25f) + (pos.x * 5.25f), pos.x * 2.625f + (pos.y * 2.625f) + .375f, 0);
             if (Time.timeScale == 1)
             {
                 selectCursor.transform.position = pos;
@@ -1156,7 +1156,7 @@ public class UnitControler : MonoBehaviour
         foreach (AStarNode aStarNode in path)
         {
             Vector2 vec2 = ComFunc.TileToGridSpace(aStarNode.y, aStarNode.x);
-            vec2 = new Vector3((vec2.y * -3.5f) + (vec2.x * 3.5f), (vec2.x * 1.75f + (vec2.y * 1.75f)) + .25f, 0);
+            vec2 = new Vector3((vec2.y * -5.25f) + (vec2.x * 5.25f), (vec2.x * 2.625f + (vec2.y * 2.625f)) + .375f, 0);
 
             if (unit.GetComponent<UnitStats>().size != 1)
             {

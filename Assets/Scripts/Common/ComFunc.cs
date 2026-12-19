@@ -6,11 +6,11 @@ public static class ComFunc
 {
     public static Vector3 GridToWorldSpace(float x, float y)
     {
-        return new Vector3((x * -3.5f) + (y * 3.5f), y * 1.75f + (x * 1.75f), 0);
+        return new Vector3((x * -5.25f) + (y * 5.25f), y * 2.625f + (x * 2.625f), 0);
     }
     public static Vector2 WorldToGridSpace(float x, float y)
     {
-        return new Vector2((1.75f * x - 3.5f * y) / -12.25f, (-1.75f * x - 3.5f * y) / -12.25f);
+        return new Vector2((2.625f * x - 5.25f * y) / -27.5625f, (-2.625f * x - 5.25f * y) / -27.5625f);
     }
     public static Vector3Int GridToTileSpace(int x, int y)
     {

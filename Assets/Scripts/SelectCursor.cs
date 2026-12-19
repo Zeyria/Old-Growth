@@ -33,7 +33,7 @@ public class SelectCursor : MonoBehaviour
         {
             pos = new Vector2(Mathf.RoundToInt(pos.y * 7 - .5f), Mathf.RoundToInt(pos.x * 7 - .5f));
             pos = pos / 7;
-            pos = new Vector3((pos.y * -3.5f) + (pos.x * 3.5f), (pos.x * 1.75f + (pos.y * 1.75f)) + .25f, 0);
+            pos = new Vector3((pos.y * -5.25f) + (pos.x * 5.25f), pos.x * 2.625f + (pos.y * 2.625f) + .25f, 0);
             if (Time.timeScale == 1)
             {
                 selectCursor.transform.position = pos;
