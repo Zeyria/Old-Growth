@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 13312, guid: 0000000000000000e000000000000000, type: 0}
   m_Name: isoTiles_3
   m_EditorClassIdentifier: 
-  m_Sprite: {fileID: -3368103425984563494, guid: 75ae9b7ade8cb004abb2e6bf18feea7d, type: 3}
+  m_Sprite: {fileID: -4111717526970719424, guid: 6af1a79406f49d14ea52bd13e5b01a79, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Transform:
     e00: 1
