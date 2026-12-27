@@ -5,4 +5,5 @@ using UnityEngine;
 public class Interactable : MonoBehaviour
 {
     public GameObject interactableGameObject;
+    public int type;
 }

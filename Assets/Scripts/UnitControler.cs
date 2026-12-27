@@ -711,20 +711,53 @@ public class UnitControler : MonoBehaviour
                     //Debug.Log("path:" + path.Count);
                     if (path.Count <= 5)
                     {
-                        GameObject a = Instantiate(hit.collider.GetComponent<Interactable>().interactableGameObject, UIHolder.transform.parent);
-                        a.GetComponent<interactionData>().pos = hit.collider.transform.position;
-                        a.GetComponent<interactionData>().colliderObj = hit.collider.gameObject;
-                        if(hit.collider.GetComponent<Interactable>().interactableGameObject.name != "OrbArtifactInteraction")
+                        if(interactable.GetComponent<Interactable>().type == 0)
                         {
-                            Destroy(hit.collider.gameObject.GetComponent<Interactable>());
-                            Destroy(hit.collider.gameObject.GetComponent<CircleCollider2D>());
-                            Destroy(hit.collider.transform.GetChild(0).gameObject);
+                            GameObject a = Instantiate(hit.collider.GetComponent<Interactable>().interactableGameObject, UIHolder.transform.parent);
+                            a.GetComponent<interactionData>().pos = hit.collider.transform.position;
+                            a.GetComponent<interactionData>().colliderObj = hit.collider.gameObject;
+                            if (hit.collider.GetComponent<Interactable>().interactableGameObject.name != "OrbArtifactInteraction")
+                            {
+                                Destroy(hit.collider.gameObject.GetComponent<Interactable>());
+                                Destroy(hit.collider.gameObject.GetComponent<CircleCollider2D>());
+                                Destroy(hit.collider.transform.GetChild(0).gameObject);
+                            }
+                            else
+                            {
+                                gameWinColliderHolder = hit.collider.gameObject;
+                                gameWinColliderHolder.SetActive(false);
+                            }
                         }
-                        else
+                        else if(interactable.GetComponent<Interactable>().type == 1)
                         {
-                            gameWinColliderHolder = hit.collider.gameObject;
-                            gameWinColliderHolder.SetActive(false);
+                            if (interactable.GetComponent<Interactable>().interactableGameObject.GetComponent<interactionData>().dropList != null)
+                            {
+                                List<GameObject> drops = new List<GameObject>();
+                                foreach (ObjAndIntClass drop in interactable.GetComponent<Interactable>().interactableGameObject.GetComponent<interactionData>().dropList)
+                                {
+                                    if (Random.Range(0, 101) < drop.nt) //drop chance is an int representing a percentage to drop.
+                                    {
+                                        drops.Add(drop.obj);
+                                    }
+                                }
+                                GameObject dropMarker = Instantiate(itemDropMarker, hit.transform.position, hit.transform.rotation);
+                                Highlights(2, hit.transform.position, false, 0, 0, dropMarker, true);
+                                for (int i = 0; i < dropMarker.transform.childCount; i++)
+                                {
+                                    dropMarker.transform.GetChild(i).GetComponent<SpriteRenderer>().color = Color.orange;
+                                    dropMarker.transform.GetChild(i).GetComponent<SpriteRenderer>().sortingOrder = 1;
+                                    dropMarker.GetComponent<DropMarker>().drops = drops;
+                                    if (dropMarker.transform.GetChild(i).gameObject.name == "patternFill(Clone)")
+                                    {
+                                        dropMarker.transform.GetChild(i).GetComponent<SpriteRenderer>().color = new Color(Color.orange.r, Color.orange.g, Color.orange.b, .4f);
+                                    }
+                                }
+                                Destroy(hit.collider.gameObject.GetComponent<Interactable>());
+                                Destroy(hit.collider.gameObject.GetComponent<CircleCollider2D>());
+                                Destroy(hit.collider.transform.GetChild(0).gameObject);
+                            }
                         }
+
                         unitToMove.GetComponent<UnitStats>().actionPointCurrent -= 2;
                     }
                 }

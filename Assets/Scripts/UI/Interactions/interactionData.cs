@@ -6,4 +6,5 @@ public class interactionData : MonoBehaviour
 {
     public Vector3 pos;
     public GameObject colliderObj;
+    public List<ObjAndIntClass> dropList;
 }

@@ -111,6 +111,8 @@ MonoBehaviour:
     nt: 6
   - obj: {fileID: 6805423767550288061, guid: 5939e60d91b8dbc479bdfe54c97a08fa, type: 3}
     nt: 5
+  - obj: {fileID: 7283040697587452806, guid: 8b38d538a5d6b0646bf0090ba85b29e9, type: 3}
+    nt: 4
   - obj: {fileID: 77879022199031816, guid: 5301bc7e48002974bb1d2ba1dc1bc18a, type: 3}
     nt: 2
   addToEnemyUnits: 0

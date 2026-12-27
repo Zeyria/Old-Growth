@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 13312, guid: 0000000000000000e000000000000000, type: 0}
   m_Name: trees_5
   m_EditorClassIdentifier: 
-  m_Sprite: {fileID: -1716573518, guid: 35142e32eec7e1b4aa22b9344a515e3d, type: 3}
+  m_Sprite: {fileID: -1509011735318354288, guid: 19bf45a83b277344e807ca91f411b00a, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Transform:
     e00: 1

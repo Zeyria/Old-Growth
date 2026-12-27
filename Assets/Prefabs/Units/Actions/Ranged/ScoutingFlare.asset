@@ -19,7 +19,7 @@ MonoBehaviour:
   summon: 1
   range: 13
   minRange: 0
-  AP: 2
+  AP: 1
   soundPrefab: {fileID: 6329857139294842991, guid: f32d70659e31ffe468d609cf4f90494c, type: 3}
   animationPrefab: {fileID: 4816790633711653686, guid: 65fe7e0a6496ae0418507627e949d217, type: 3}
   lastingEffectPrefab: {fileID: 0}
