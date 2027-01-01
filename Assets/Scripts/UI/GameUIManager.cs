@@ -19,6 +19,7 @@ public class GameUIManager : MonoBehaviour
     public Sprite interactingIcon;
     public Sprite lockedIcon;
     public TMP_Text iconText;
+    public TMP_Text iconCost;
     public Color defaultColor;
 
     public int activeIcon = -1;
@@ -96,17 +97,18 @@ public class GameUIManager : MonoBehaviour
             if(unitToMove != null)
             {
                 UnitStats unitStats = unitToMove.GetComponent<UnitStats>();
-                if (activeIcon == 0) { iconText.text = "Move up to <color=green>" + unitStats.speed + "</color> tiles."; }
+                if (activeIcon == 0) { iconText.text = "Move up to <color=green>" + unitStats.speed + "</color> tiles."; iconCost.text = "1 AP"; }
                 string action1Description = ReplaceKeyWordsInString(unitStats.action1.description, unitStats, unitStats.action1);
-                if (activeIcon == 1) { iconText.text = action1Description; }
+                if (activeIcon == 1) { iconText.text = action1Description; iconCost.text = unitStats.action1.AP + " AP"; }
                 string action2Description = ReplaceKeyWordsInString(unitStats.action2.description, unitStats, unitStats.action2);
-                if (activeIcon == 2) { iconText.text = action2Description; }
-                if (activeIcon == 3) { iconText.text = "Interact with an object within <color=green>2</color> tiles."; }
-                if (activeIcon > 3) { iconText.text = "Upgrade this unit in town to unlock additional actions."; }
+                if (activeIcon == 2) { iconText.text = action2Description; iconCost.text = unitStats.action2.AP + " AP"; }
+                if (activeIcon == 3) { iconText.text = "Interact with an object within <color=green>2</color> tiles."; iconCost.text = "1 AP"; }
+                if (activeIcon > 3) { iconText.text = "Upgrade this unit in town to unlock additional actions."; iconCost.text = ""; }
 
                 if (unitStats.isEnemy)
                 {
                     iconText.text = "Gather more bestiary knowledge to learn more about this unit's abilities.";
+                    iconCost.text = "";
                 }
             }
         }

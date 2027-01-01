@@ -1,8 +1,8 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Tilemaps;
-using System;
 
 public class MapMaker : MonoBehaviour
 {
@@ -326,7 +326,10 @@ public class MapMaker : MonoBehaviour
         {
             Destroy(grid.transform.GetChild(c).gameObject);
         }
+
         BoundsInt boundsInt = mapHolderF.transform.GetComponent<Tilemap>().cellBounds;
+        boundsInt.xMax = boundsInt.xMax + 10;
+        boundsInt.yMax = boundsInt.yMax + 10;
         foreach (var tile in boundsInt.allPositionsWithin)
         {
             if (mapHolderF.transform.GetComponent<Tilemap>().GetTile(tile) != null && mapHolderF.transform.GetComponent<Tilemap>().GetTile(tile) != borderTile)

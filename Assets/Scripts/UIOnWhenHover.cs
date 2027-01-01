@@ -65,6 +65,13 @@ public class UIOnWhenHover : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
                 }
                 doOnce = false;
             }
+            if(transform.parent.parent.GetComponent<SpriteRenderer>().enabled == false)
+            {
+                foreach (GameObject gameObject in gameObjects)
+                {
+                    gameObject.SetActive(false);
+                }
+            }
         }
     }
 }

@@ -30,6 +30,10 @@ public class AStarPathfinding
     {
         //Stopwatch sw = new Stopwatch();
         //sw.Start();
+        if (startX < 0 || startY < 0) return null;
+        if (endX < 0 || endY < 0)    return null;
+        if (startX > grid.GetLength(0) || startY > grid.GetLength(1)) return null;
+        if (endX > grid.GetLength(0) || endY > grid.GetLength(1)) return null;
         AStarNode startNode = grid[startX, startY];
         AStarNode endNode = grid[endX, endY];
         openList.Clear();

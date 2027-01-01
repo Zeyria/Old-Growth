@@ -188,7 +188,7 @@ public class UnitControler : MonoBehaviour
             if (Input.GetKeyDown(KeyCode.Alpha1) && !unitToMove.GetComponent<UnitStats>().isEnemy && unitToMove.GetComponent<UnitStats>().actionPointCurrent >= 1) { if (moving) { ClearActions(); Instantiate(selectSound); } else { ClearActions(); moving = true; Instantiate(selectSound); } }
             if (Input.GetKeyDown(KeyCode.Alpha2) && !unitToMove.GetComponent<UnitStats>().isEnemy && unitToMove.GetComponent<UnitStats>().actionPointCurrent >= unitToMove.GetComponent<UnitStats>().action1.AP) { if (action1) { ClearActions(); Instantiate(selectSound); } else { ClearActions(); action1 = true; Instantiate(selectSound); } }
             if (Input.GetKeyDown(KeyCode.Alpha3) && !unitToMove.GetComponent<UnitStats>().isEnemy && unitToMove.GetComponent<UnitStats>().actionPointCurrent >= unitToMove.GetComponent<UnitStats>().action2.AP) { if (action2) { ClearActions(); Instantiate(selectSound); } else { ClearActions(); action2 = true; Instantiate(selectSound); } }
-            if (Input.GetKeyDown(KeyCode.Alpha4) && !unitToMove.GetComponent<UnitStats>().isEnemy && unitToMove.GetComponent<UnitStats>().actionPointCurrent >= 2) { if (interacting) { ClearActions(); Instantiate(selectSound); } else { ClearActions(); interacting = true; Instantiate(selectSound); } }
+            if (Input.GetKeyDown(KeyCode.Alpha4) && !unitToMove.GetComponent<UnitStats>().isEnemy && unitToMove.GetComponent<UnitStats>().actionPointCurrent >= 1) { if (interacting) { ClearActions(); Instantiate(selectSound); } else { ClearActions(); interacting = true; Instantiate(selectSound); } }
         }
         //Highlights
         if ((action1 && highlight != 0) || (action2 && highlight != 0) || (interacting && highlight != 0) || (moving && highlight != 0))
@@ -758,7 +758,7 @@ public class UnitControler : MonoBehaviour
                             }
                         }
 
-                        unitToMove.GetComponent<UnitStats>().actionPointCurrent -= 2;
+                        unitToMove.GetComponent<UnitStats>().actionPointCurrent -= 1;
                     }
                 }
             }

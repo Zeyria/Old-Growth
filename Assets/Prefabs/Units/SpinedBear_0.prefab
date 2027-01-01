@@ -749,11 +749,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3656147939474918783, guid: 548cf9d10acac434b9f945997c823b4a, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4755015861530250750, guid: 548cf9d10acac434b9f945997c823b4a, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5995587555356325218, guid: 548cf9d10acac434b9f945997c823b4a, type: 3}
       propertyPath: m_Name
@@ -761,7 +761,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5995587555356325218, guid: 548cf9d10acac434b9f945997c823b4a, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7890601816366920187, guid: 548cf9d10acac434b9f945997c823b4a, type: 3}
       propertyPath: m_text

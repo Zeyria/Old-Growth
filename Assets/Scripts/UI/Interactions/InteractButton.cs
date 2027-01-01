@@ -36,7 +36,7 @@ public class InteractButton : MonoBehaviour
 			transform.GetChild(4).gameObject.SetActive(true);
 			image.color = Color.yellow;
 		}
-		if (unitcon.unitToMove.GetComponent<UnitStats>().actionPointCurrent < 2)
+		if (unitcon.unitToMove.GetComponent<UnitStats>().actionPointCurrent < 1)
 		{
 			image.color = new Color32(255, 255, 255, 50);
 		}
